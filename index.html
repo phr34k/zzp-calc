@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wat ben ik waard? · Loondienst vs. ZZP</title>
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --emp-color: #0369a1;
+  --emp-bg: #e0f2fe;
+  --zzp-color: #c2410c;
+  --zzp-bg: #ffedd5;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --green: #16a34a;
+  --red: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+header {
+  position: relative;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fff;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+}
+header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: .25rem; }
+header p { opacity: .85; font-size: .875rem; }
+
+.sponsor {
+  position: absolute; top: 1rem; right: 1.25rem;
+  background: rgba(255,255,255,.15); color: #fff; text-decoration: none;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+  padding: .3rem .85rem; font-size: .8rem; font-weight: 700;
+}
+.sponsor:hover { background: #fff; color: #db2777; }
+@media (max-width: 600px) { .sponsor { position: static; display: inline-block; margin-bottom: .6rem; } }
+.notice a { color: #db2777; font-weight: 700; text-decoration: none; }
+.notice a:hover { text-decoration: underline; }
+.why p { font-size: .88rem; line-height: 1.6; color: var(--text); }
+.why h2 { margin-bottom: .5rem; }
+.sponsor-row { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.sponsor-row span { font-size: .82rem; color: var(--muted); flex: 1; min-width: 220px; }
+.sponsor-btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: #db2777; color: #fff; text-decoration: none; font-weight: 800; font-size: .92rem;
+  padding: .6rem 1.15rem; border-radius: 999px; box-shadow: 0 2px 8px rgba(219,39,119,.3);
+  transition: transform .1s, background .15s;
+}
+.sponsor-btn:hover { background: #be185d; transform: translateY(-1px); }
+.topnotice {
+  background: #fef3c7; border-bottom: 1px solid #fcd34d; color: #78350f;
+  padding: .6rem 1.25rem; text-align: center; font-size: .82rem; line-height: 1.45;
+}
+.topnotice b { font-weight: 700; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 1.25rem; }
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  margin-bottom: 1.25rem;
+}
+.pad { padding: 1.25rem 1.5rem; }
+h2 { font-size: .95rem; font-weight: 700; margin-bottom: .9rem; }
+
+/* ---- MAIN INPUT ---- */
+.ask { font-size: 1.05rem; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.ifield {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color .15s;
+  background: #fff;
+}
+.ifield:focus-within { border-color: var(--primary); }
+.ifield span { padding: .45rem .65rem; background: #f8fafc; color: var(--muted); font-weight: 600; border-right: 1px solid var(--border); }
+.ifield input {
+  border: none; outline: none; padding: .45rem .65rem;
+  font-size: 1.25rem; font-weight: 800; color: var(--text); width: 9rem; background: #fff;
+}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { display: none; }
+select.big {
+  border: 2px solid var(--border); border-radius: 8px; padding: .55rem .6rem;
+  font-size: .95rem; font-weight: 600; background: #fff; color: var(--text); outline: none;
+}
+select.big:focus { border-color: var(--primary); }
+input[type=range] { width: 100%; margin-top: .9rem; accent-color: var(--primary); }
+
+.prefs { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: .25rem 1.25rem 1.1rem; align-items: center; }
+.seg { display: inline-flex; border: 2px solid var(--border); border-radius: 8px; overflow: hidden; }
+.seg button { border: none; background: #fff; padding: .3rem .65rem; font-weight: 700; font-size: .9rem; cursor: pointer; color: var(--text); }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button:hover { background: #eff6ff; }
+.seg button.on { background: var(--primary); color: #fff; }
+.commute-info { padding: 0 1.25rem 1.1rem; font-size: .8rem; color: var(--muted); }
+.commute-info:empty { display: none; }
+.prefs + .prefs { padding-top: 0; }
+.pref-sum { font-weight: 500; color: var(--muted); margin-left: .35rem; }
+.pref-sum::before { content: '· '; }
+.pref { display: inline-flex; align-items: center; gap: .45rem; font-size: .88rem; font-weight: 600; }
+.pref input {
+  width: 4.2rem; border: 2px solid var(--border); border-radius: 8px; padding: .3rem .5rem;
+  font-size: .95rem; font-weight: 700; color: var(--text); outline: none; text-align: center;
+}
+.pref input:focus { border-color: var(--primary); }
+.prefs .plbl, .presets .plbl { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-right: .25rem; min-width: 5.5rem; }
+.presets { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; align-items: center; }
+.presets .plbl { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-right: .25rem; }
+.btn {
+  border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+  border-radius: 999px; padding: .3rem .8rem; font-size: .8rem; font-weight: 600; cursor: pointer;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+.btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.ghost { border-radius: 8px; }
+
+/* ---- HERO RESULTS ---- */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: .75rem;
+}
+.ci {
+  background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+  padding: .9rem 1rem; text-align: center;
+}
+.ci.emp { background: var(--emp-bg); border-color: #bae6fd; }
+.ci.zzp { background: var(--zzp-bg); border-color: #fed7aa; }
+.ci.accent { background: linear-gradient(135deg, #1e3a8a, #2563eb); border-color: transparent; color: #fff; }
+.ci-lbl { font-size: .7rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; text-transform: uppercase; letter-spacing: .04em; }
+.ci-val { font-size: 1.45rem; font-weight: 900; }
+.ci-sub { font-size: .72rem; color: var(--muted); margin-top: .2rem; }
+.accent .ci-lbl, .accent .ci-sub { color: rgba(255,255,255,.75); }
+.ci.emp .ci-lbl { color: var(--emp-color); }
+.ci.zzp .ci-lbl { color: var(--zzp-color); }
+
+.warn {
+  margin-top: .9rem; padding: .6rem .85rem; border-radius: 8px;
+  background: #fef9c3; border: 1px solid #fde047; font-size: .8rem;
+}
+.warn:empty { display: none; }
+.pension-note { margin-top: .9rem; font-size: .8rem; color: var(--muted); }
+.pension-note b { color: var(--text); }
+
+/* ---- TOOLTIP (ⓘ) ---- */
+.tip {
+  position: relative; display: inline-block; cursor: help;
+  color: var(--muted); font-size: .8em; margin-left: .2em; font-weight: 400;
+  text-transform: none; letter-spacing: 0;
+}
+.tip:hover::after, .tip:focus::after {
+  content: attr(data-tip);
+  position: absolute; left: 50%; bottom: 130%; transform: translateX(-50%);
+  width: 240px; background: #1e293b; color: #fff; padding: .5rem .65rem;
+  border-radius: 6px; font-size: .75rem; font-weight: 400; line-height: 1.4;
+  z-index: 10; white-space: normal; text-align: left;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+/* ---- CHART ---- */
+.chart-wrap { position: relative; }
+#chart { width: 100%; height: 300px; display: block; }
+#chart .grid line { stroke: #eef2f7; }
+#chart .axis text { fill: var(--muted); font-size: 11px; }
+.legend { display: flex; gap: 1.1rem; font-size: .8rem; color: var(--text); margin-bottom: .4rem; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: .35rem; }
+.ctip {
+  position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--border);
+  border-radius: 8px; padding: .45rem .65rem; font-size: .78rem; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  display: none; white-space: nowrap;
+}
+.ctip .r { display: flex; align-items: center; gap: .4rem; }
+.ctip .r i { width: 12px; height: 2px; display: inline-block; }
+.ctip b { font-weight: 800; }
+.ctip .t { color: var(--muted); margin-bottom: .15rem; }
+.sec-intro { font-size: .88rem; margin-bottom: .9rem; line-height: 1.55; }
+.sec-intro b { font-weight: 800; }
+.sec-table-wrap { overflow-x: auto; }
+table.sect { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 680px; }
+table.sect th { text-align: left; font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: .4rem .6rem; border-bottom: 2px solid var(--border); vertical-align: bottom; }
+table.sect th.emp { color: var(--emp-color); }
+table.sect th.zzp { color: var(--zzp-color); }
+table.sect td { padding: .55rem .6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.sect td:first-child { font-weight: 700; white-space: nowrap; }
+table.sect td.zzp { background: #fff7ed; }
+table.sect .big { font-weight: 800; font-size: .95rem; display: block; }
+table.sect .small { color: var(--muted); font-size: .75rem; display: block; margin-top: .1rem; }
+table.sect .bad { color: var(--red); font-weight: 700; }
+table.tv { width: 100%; border-collapse: collapse; font-size: .8rem; margin-top: .6rem; }
+table.tv th, table.tv td { padding: .25rem .5rem; border-bottom: 1px solid var(--border); text-align: right; }
+table.tv th:first-child, table.tv td:first-child { text-align: left; }
+
+/* ---- DETAILS ---- */
+details > summary {
+  padding: .85rem 1.25rem; cursor: pointer; font-weight: 700; font-size: .875rem;
+  color: var(--muted); list-style: none; user-select: none; border-radius: 12px;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: '▸ '; }
+details[open] > summary::before { content: '▾ '; }
+details > summary:hover { background: #f8fafc; }
+.mini-details > summary { padding: .4rem 0; font-size: .8rem; }
+.mini-details > summary:hover { background: none; color: var(--primary-dark); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding: 0 1.25rem 1.25rem; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+.sub-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.card-hdr { padding: .7rem 1.1rem; font-weight: 700; font-size: .9rem; }
+.card-hdr.emp { background: var(--emp-bg); color: var(--emp-color); }
+.card-hdr.zzp { background: var(--zzp-bg); color: var(--zzp-color); }
+.card-body { padding: .5rem 1.1rem 1rem; }
+
+.sec {
+  font-size: .65rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted); border-bottom: 1px solid var(--border); padding: .7rem 0 .2rem; margin-top: .25rem;
+}
+.row { display: flex; justify-content: space-between; align-items: center; padding: .2rem 0; font-size: .83rem; gap: .5rem; }
+.row .lbl { color: var(--muted); flex: 1; }
+.row .amt { font-weight: 600; white-space: nowrap; }
+.row.plus .amt { color: var(--green); }
+.row.minus .amt { color: var(--red); }
+.row.sub { border-top: 1px dashed var(--border); margin-top: .2rem; padding-top: .3rem; }
+.row.sub .lbl, .row.sub .amt { font-weight: 700; color: var(--text); }
+.row.hi { background: #eff6ff; margin: .2rem -1.1rem; padding: .35rem 1.1rem; }
+.row.hi .lbl { font-weight: 700; color: var(--primary-dark); }
+.row.hi .amt { font-weight: 800; color: var(--primary-dark); font-size: .95rem; }
+
+/* ---- SETTINGS ---- */
+.settings-body { padding: 0 1.25rem 1.25rem; }
+.sgroup { margin-top: 1rem; }
+.sgroup h3 { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .6rem; }
+.sgroup h3.emp { color: var(--emp-color); }
+.sgroup h3.zzp { color: var(--zzp-color); }
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .8rem; }
+.sg label {
+  display: block; font-size: .68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--muted); margin-bottom: .3rem;
+}
+.sg input[type=number], .sg select {
+  width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: .38rem .6rem;
+  font-size: .875rem; outline: none; background: #fff;
+}
+.sg input:focus, .sg select:focus { border-color: var(--primary); }
+.sg.chk label { display: flex; gap: .45rem; align-items: center; text-transform: none; font-size: .82rem; color: var(--text); letter-spacing: 0; font-weight: 600; margin-top: 1.2rem; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.toast { font-size: .8rem; color: var(--green); align-self: center; }
+
+.notice { text-align: center; font-size: .72rem; color: var(--muted); padding: .25rem 0 1.5rem; }
+</style>
+</head>
+<body>
+
+<div class="topnotice" role="note">
+  ⚠ <b>Let op:</b> deze calculator kan nog fouten bevatten. De uitkomsten zijn slechts indicatief en <b>geen financieel advies</b>. Laat je adviseren door een belastingadviseur of financieel planner.
+</div>
+
+<header>
+  <h1>Wat ben ik waard?</h1>
+  <p>Als werknemer én als ZZP'er · Nederland <span id="hdr-year">2026</span></p>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== WAAROM ===== -->
+  <div class="card pad why">
+    <h2>💡 Waarom deze calculator?</h2>
+    <p>Recruiters zeggen vaak dat je een salaris niet kunt vertalen naar een uurtarief, of andersom. Dat is volledig kul.
+    Aan beide kanten zitten belastingvoordelen en kosten, zoals de zelfstandigenaftrek, de MKB-winstvrijstelling, werkgeverspremies, pensioen en vergoedingen.
+    Die zijn grotendeels gewoon door te rekenen. En nu het stelsel mogelijk verder versobert, bijvoorbeeld met een kortere WW, wordt het verschil in zekerheid tussen loondienst en ZZP alleen maar kleiner.</p>
+    <div class="sponsor-row">
+      <a class="sponsor-btn" href="https://github.com/sponsors/phr34k" target="_blank" rel="noopener">♥ Sponsor op GitHub</a>
+      <span>Gratis en zonder reclame. Helpt deze calculator je? Een kleine bijdrage houdt hem actueel.</span>
+    </div>
+  </div>
+
+  <!-- ===== ÉÉN INVOER ===== -->
+  <div class="card pad">
+    <div class="ask">
+      Ik reken met
+      <div class="ifield"><span>€</span><input type="number" id="inp-amount" min="0" step="50"></div>
+      <select class="big" id="inp-type">
+        <option value="netMo">netto per maand</option>
+        <option value="netYr">netto per jaar</option>
+        <option value="grossMo">bruto maandsalaris (loondienst)</option>
+        <option value="grossYr">bruto jaarsalaris excl. vakantiegeld</option>
+        <option value="empHour">bruto uurloon (loondienst)</option>
+        <option value="rate">ZZP-uurtarief</option>
+      </select>
+    </div>
+    <input type="range" id="inp-slider" aria-label="Bedrag schuif">
+    <div class="presets">
+      <span class="plbl">Profiel</span>
+      <button class="btn" data-preset="standard">Standaard</button>
+      <button class="btn" data-preset="starter">Startende ZZP'er</button>
+      <button class="btn" data-preset="senior">Ervaren ZZP'er</button>
+    </div>
+  </div>
+
+  <!-- ===== VOORKEUREN ===== -->
+  <details class="card" id="prefs-card">
+    <summary>🗓 Voorkeuren <span class="pref-sum" id="pref-sum"></span></summary>
+    <div class="prefs">
+      <label class="pref"><input type="number" data-k="hoursPerWeek" min="1" max="60"> uur per week</label>
+      <label class="pref"><input type="number" data-k="vacDays" min="0" max="50"> vakantiedagen per jaar</label>
+    </div>
+    <div class="prefs">
+      <label class="pref">🚗 <input type="number" data-k="commuteKm" min="0" max="300"> km enkele reis</label>
+      <span class="pref">Dagen op kantoor
+        <span class="seg" id="office-days">
+          <button type="button" data-od="0">0</button><button type="button" data-od="1">1</button><button type="button" data-od="2">2</button><button type="button" data-od="3">3</button><button type="button" data-od="4">4</button><button type="button" data-od="5">5</button>
+        </span>
+        <span class="tip" tabindex="0" data-tip="Op kantoordagen reis je heen en weer. De overige werkdagen werk je thuis. Geldt voor loondienst én ZZP (reizen naar je opdrachtgever).">ⓘ</span>
+      </span>
+    </div>
+    <div class="commute-info" id="commute-info"></div>
+  </details>
+
+  <!-- ===== INSTELLINGEN ===== -->
+  <details class="card" id="settings">
+    <summary>⚙ Aannames &amp; instellingen</summary>
+    <div class="settings-body">
+
+      <div class="sgroup">
+        <h3>Algemeen</h3>
+        <div class="sgrid">
+          <div class="sg"><label>Belastingjaar</label>
+            <select data-k="year"><option value="2026">2026</option><option value="2025">2025</option></select></div>
+          <div class="sg"><label>Feestdagen / jaar</label><input type="number" data-k="holDays" min="0" max="20"></div>
+          <div class="sg"><label>Werkelijke autokosten €/km <span class="tip" tabindex="0" data-tip="Wat een kilometer je echt kost: brandstof, afschrijving, verzekering, onderhoud. Vaak €0,20–€0,40. Bij OV: vul je kosten per km in.">ⓘ</span></label><input type="number" data-k="travelCostKm" min="0" step="0.01"></div>
+        </div>
+      </div>
+
+      <div class="sgroup">
+        <h3 class="emp">👔 Loondienst</h3>
+        <div class="sgrid">
+          <div class="sg"><label>Contracttype <span class="tip" tabindex="0" data-tip="De werkgever betaalt bij een vast contract een lage WW-premie (2,74%), bij flex een hoge (7,74%).">ⓘ</span></label>
+            <select data-k="contract"><option value="perm">Vast (WW 2,74%)</option><option value="flex">Flex (WW 7,74%)</option></select></div>
+          <div class="sg"><label>Pensioen werkgeversdeel % <span class="tip" tabindex="0" data-tip="Wat de werkgever bovenop je bruto loon in je pensioen stort, als % van het bruto loon incl. vakantiegeld.">ⓘ</span></label><input type="number" data-k="erPensPct" min="0" max="40" step="0.5"></div>
+          <div class="sg"><label>Pensioen werknemersdeel % <span class="tip" tabindex="0" data-tip="Jouw eigen pensioenpremie. Gaat van je bruto loon af, vóór de belasting.">ⓘ</span></label><input type="number" data-k="eePensPct" min="0" max="20" step="0.5"></div>
+          <div class="sg"><label>Reiskostenvergoeding €/km <span class="tip" tabindex="0" data-tip="Wat je werkgever per woon-werk-km vergoedt. Tot €0,23/km is het onbelast; daarboven wordt het belast als loon.">ⓘ</span></label><input type="number" data-k="kmAllowance" min="0" step="0.01"></div>
+          <div class="sg"><label>Thuiswerkvergoeding €/dag <span class="tip" tabindex="0" data-tip="Vergoeding per thuiswerkdag. Onbelast tot €2,40 (2025) / €2,45 (2026); daarboven belast.">ⓘ</span></label><input type="number" data-k="homeAllowance" min="0" step="0.05"></div>
+          <div class="sg"><label>Overige onbelaste vergoedingen €/mnd <span class="tip" tabindex="0" data-tip="Andere netto vergoedingen, bijvoorbeeld uit de werkkostenregeling. Komt netto bij je inkomen én bij de werkgeverskosten.">ⓘ</span></label><input type="number" data-k="allowance" min="0" step="10"></div>
+          <div class="sg"><label>Aof + WHK premie % <span class="tip" tabindex="0" data-tip="Werkgeverspremies voor arbeidsongeschiktheid (Aof/WIA) en de Werkhervattingskas. Verschilt per werkgever; ca. 7–8% is gangbaar.">ⓘ</span></label><input type="number" data-k="aofWhkPct" min="0" max="15" step="0.1"></div>
+          <div class="sg chk"><label><input type="checkbox" data-k="thirteenth"> 13e maand</label></div>
+        </div>
+      </div>
+
+      <div class="sgroup">
+        <h3 class="zzp">💼 ZZP</h3>
+        <div class="sgrid">
+          <div class="sg"><label>Ziektedagen reservering</label><input type="number" data-k="sickDays" min="0" max="60"></div>
+          <div class="sg"><label>Admin/acquisitie % <span class="tip" tabindex="0" data-tip="Deel van je werktijd dat je niet kunt factureren: administratie, offertes, netwerken.">ⓘ</span></label><input type="number" data-k="adminPct" min="0" max="60"></div>
+          <div class="sg"><label>Buffer leegloop % <span class="tip" tabindex="0" data-tip="Extra marge voor periodes zonder opdracht. Wordt gebruikt voor het 'gezonde' tarief.">ⓘ</span></label><input type="number" data-k="bufferPct" min="0" max="60"></div>
+          <div class="sg"><label>Pensioen ZZP</label>
+            <select data-k="pensionMode">
+              <option value="match">Gelijk aan loondienst-opbouw</option>
+              <option value="pct">Eigen % van winst</option>
+            </select></div>
+          <div class="sg" id="sg-pension-pct"><label>Pensioen % van winst</label><input type="number" data-k="pensionPct" min="0" max="40"></div>
+          <div class="sg"><label>AOV-premie €/mnd <span class="tip" tabindex="0" data-tip="Arbeidsongeschiktheidsverzekering. Een werknemer is via de WIA verzekerd; als ZZP'er regel je dit zelf. Aftrekbaar in box 1.">ⓘ</span></label><input type="number" data-k="aov" min="0" step="10"></div>
+          <div class="sg"><label>Beroepsaansprakelijkheid €/jr</label><input type="number" data-k="insurance" min="0"></div>
+          <div class="sg"><label>Boekhouder €/jr</label><input type="number" data-k="accountant" min="0"></div>
+          <div class="sg"><label>Overige zakelijke kosten €/jr</label><input type="number" data-k="otherCosts" min="0"></div>
+          <div class="sg chk"><label><input type="checkbox" data-k="starter"> Startersaftrek <span class="tip" tabindex="0" data-tip="Extra aftrek in je eerste 5 jaar als ondernemer (max. 3 keer). Alleen als je aan het urencriterium voldoet.">ⓘ</span></label></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="btn-share">🔗 Kopieer deellink</button>
+        <button class="btn ghost" id="btn-reset">↺ Terug naar standaard</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== HET ANTWOORD ===== -->
+  <div class="card pad">
+    <h2>🎯 Het antwoord</h2>
+    <div class="hero" id="hero"></div>
+    <div class="pension-note" id="pension-note"></div>
+    <div class="warn" id="warn"></div>
+  </div>
+
+  <!-- ===== GRAFIEK ===== -->
+  <div class="card pad">
+    <h2>📈 Netto per maand bij elk uurtarief</h2>
+    <div class="legend">
+      <span><i style="background:var(--zzp-color)"></i>ZZP netto / maand</span>
+      <span><i style="background:var(--emp-color)"></i>Loondienst netto / maand</span>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chart" role="img" aria-label="Grafiek: ZZP netto inkomen per maand afgezet tegen uurtarief, met loondienst als vergelijkingslijn"></svg>
+      <div class="ctip" id="ctip"></div>
+    </div>
+    <details class="mini-details">
+      <summary>Toon als tabel</summary>
+      <table class="tv" id="chart-table"></table>
+    </details>
+  </div>
+
+  <!-- ===== VOLLEDIGE BEREKENING ===== -->
+  <details class="card">
+    <summary>Toon volledige berekening</summary>
+    <div class="grid2">
+      <div class="sub-card">
+        <div class="card-hdr emp">👔 Werknemer in loondienst</div>
+        <div class="card-body" id="emp-out"></div>
+      </div>
+      <div class="sub-card">
+        <div class="card-hdr zzp">💼 ZZP'er</div>
+        <div class="card-body" id="zzp-out"></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== ZEKERHEID ===== -->
+  <div class="card pad">
+    <h2>🛡 Zekerheid: wat betaal je, wat krijg je?</h2>
+    <p class="sec-intro" id="sec-summary"></p>
+    <div class="sec-table-wrap"><table class="sect" id="sec-table"></table></div>
+    <details class="mini-details">
+      <summary>Aannames zekerheid</summary>
+      <div class="sgrid" style="margin-top:.5rem">
+        <div class="sg"><label>Jaren gewerkt <span class="tip" tabindex="0" data-tip="Per gewerkt kalenderjaar bouw je 1 maand WW op: minimaal 3, maximaal 24 maanden. Let op: vanaf 2028 wordt het maximum waarschijnlijk 12 maanden.">ⓘ</span></label><input type="number" data-k="workYears" min="0" max="50"></div>
+        <div class="sg"><label>Kans op WW per jaar % <span class="tip" tabindex="0" data-tip="Gemiddeld: ±290.000 nieuwe WW-uitkeringen in 2025 op ±8,2 miljoen werknemers ≈ 3,5%. Met een vast contract meestal lager, met flex hoger.">ⓘ</span></label><input type="number" data-k="wwChance" min="0" max="50" step="0.1"></div>
+        <div class="sg"><label>Gemiddelde WW-duur (mnd) <span class="tip" tabindex="0" data-tip="UWV 2025: gemiddeld 4,8 maanden voor 30-jarigen, 11,1 maanden voor 60-jarigen.">ⓘ</span></label><input type="number" data-k="wwDur" min="1" max="24"></div>
+        <div class="sg"><label>Ziekteverzuim % <span class="tip" tabindex="0" data-tip="CBS: gemiddeld ziekteverzuim van werknemers in 2025 was 5,4%.">ⓘ</span></label><input type="number" data-k="sickPct" min="0" max="30" step="0.1"></div>
+        <div class="sg"><label>Kans op WIA per jaar % <span class="tip" tabindex="0" data-tip="UWV: ±71.300 nieuwe WIA-uitkeringen in 2025 op ±8,2 miljoen werknemers ≈ 0,9%.">ⓘ</span></label><input type="number" data-k="wiaChance" min="0" max="10" step="0.1"></div>
+      </div>
+    </details>
+  </div>
+
+  <p class="notice">Indicatieve berekening · vereenvoudigd · geen fiscale garantie. Controleer bedragen bij de Belastingdienst of een belastingadviseur.<br>Vind je deze calculator handig? <a href="https://github.com/sponsors/phr34k" target="_blank" rel="noopener">♥ Sponsor mij op GitHub</a></p>
+</div>
+
+<script>
+// ===================== BELASTINGREGELS PER JAAR =====================
+// Box 1 (onder AOW-leeftijd). Arbeidskorting als segmenten [tot, marginaal tarief].
+const YEARS = {
+  2025: {
+    brackets: [[38441, 0.3582], [76817, 0.3748], [Infinity, 0.4950]],
+    ahk: { max: 3068, start: 28406, rate: 0.06337 },
+    ak:  [[12169, 0.08053], [26288, 0.30030], [43071, 0.02258], [Infinity, -0.06510]],
+    za: 2470, starters: 2123, mkb: 0.1270,
+    zvwEmp: 0.0651, zvwZzp: 0.0526, maxLoon: 75864,
+    ww: { perm: 0.0274, flex: 0.0774 },
+    kmFree: 0.23, homeFree: 2.40,
+    jr: { pct: 0.30, maxInk: 137800, franchise: 18475 }   // jaarruimte, max € 35.798
+  },
+  2026: {
+    brackets: [[38883, 0.3575], [78426, 0.3756], [Infinity, 0.4950]],
+    ahk: { max: 3115, start: 29736, rate: 0.06398 },
+    ak:  [[11965, 0.08324], [25845, 0.31009], [45592, 0.01950], [Infinity, -0.06510]],
+    za: 1200, starters: 2123, mkb: 0.1270,
+    zvwEmp: 0.0610, zvwZzp: 0.0485, maxLoon: 79409,
+    ww: { perm: 0.0274, flex: 0.0774 },
+    kmFree: 0.23, homeFree: 2.45,
+    jr: { pct: 0.30, maxInk: 137800, franchise: 19172 }   // jaarruimte, max € 35.589
+  }
+};
+const URENCRITERIUM = 1225;
+
+// ===================== INSTELLINGEN =====================
+const DEFAULTS = {
+  amount: 3000, type: 'netMo',
+  year: '2026', hoursPerWeek: 40, vacDays: 25, holDays: 8,
+  contract: 'perm', erPensPct: 10, eePensPct: 5, allowance: 0, aofWhkPct: 7.5, thirteenth: false,
+  sickDays: 5, adminPct: 10, bufferPct: 15, pensionMode: 'match', pensionPct: 10,
+  aov: 250, insurance: 600, accountant: 1500, otherCosts: 1000, starter: false,
+  commuteKm: 0, officeDays: 3, travelCostKm: 0.25, kmAllowance: 0.23, homeAllowance: 2.45,
+  workYears: 10, wwChance: 3.5, wwDur: 7, sickPct: 5.4, wiaChance: 0.9
+};
+const PRESETS = {
+  standard: {},
+  starter:  { starter: true, adminPct: 20, bufferPct: 25, accountant: 900, otherCosts: 1500 },
+  senior:   { adminPct: 8, bufferPct: 10, accountant: 1800, otherCosts: 1000 }
+};
+let S = loadState();
+
+function loadState() {
+  const st = { ...DEFAULTS };
+  try { Object.assign(st, JSON.parse(localStorage.getItem('szc-state') || '{}')); } catch (e) {}
+  const p = new URLSearchParams(location.hash.slice(1));
+  for (const [k, v] of p) if (k in DEFAULTS) st[k] = typeof DEFAULTS[k] === 'number' ? +v
+                                              : typeof DEFAULTS[k] === 'boolean' ? v === '1' : v;
+  if (!YEARS[st.year]) st.year = DEFAULTS.year;
+  return st;
+}
+function saveState() {
+  try { localStorage.setItem('szc-state', JSON.stringify(S)); } catch (e) {}
+}
+function shareUrl() {
+  const p = new URLSearchParams();
+  for (const k in DEFAULTS) if (S[k] !== DEFAULTS[k]) p.set(k, typeof S[k] === 'boolean' ? (S[k] ? '1' : '0') : S[k]);
+  return location.href.split('#')[0] + '#' + p.toString();
+}
+
+// ===================== KERNBEREKENINGEN =====================
+const T = () => YEARS[S.year];
+
+function bracketTax(inc) {
+  let tax = 0, prev = 0;
+  for (const [max, rate] of T().brackets) {
+    if (inc <= prev) break;
+    tax += (Math.min(inc, max) - prev) * rate;
+    prev = max;
+  }
+  return tax;
+}
+function ahk(inc) {
+  const a = T().ahk;
+  return inc <= a.start ? a.max : Math.max(0, a.max - (inc - a.start) * a.rate);
+}
+function ak(inc) {   // arbeidskorting over arbeidsinkomen
+  let k = 0, prev = 0;
+  for (const [to, rate] of T().ak) {
+    if (inc <= prev) break;
+    k += (Math.min(inc, to) - prev) * rate;
+    prev = to;
+  }
+  return Math.max(0, k);
+}
+// Box 1 belasting na heffingskortingen (kortingen nooit meer dan de belasting)
+function box1(belastbaar, arbeidsinkomen) {
+  const tax = bracketTax(Math.max(0, belastbaar));
+  const A = ahk(belastbaar), K = ak(arbeidsinkomen);
+  const kort = Math.min(tax, A + K);
+  return { tax, A, K, kort, net: tax - kort };
+}
+
+function hours(factor = 1) {
+  const hpd = S.hoursPerWeek / 5;
+  const total = 52 * S.hoursPerWeek;
+  const vac = S.vacDays * hpd, hol = S.holDays * hpd, sick = S.sickDays * hpd;
+  const avail = Math.max(0, total - vac - hol - sick);
+  const billBase = Math.round(avail * (1 - S.adminPct / 100));
+  const bill = Math.round(billBase * factor);
+  return { total, vac, hol, sick, avail, billBase, bill, admin: avail - billBase, idle: billBase - bill };
+}
+
+// Woon-werkverkeer: kantoordagen heen en terug, overige werkdagen thuis
+function commute() {
+  const workDays = Math.max(0, 52 * 5 - S.vacDays - S.holDays);
+  const office = workDays * S.officeDays / 5;
+  const home = workDays - office;
+  const km = office * 2 * S.commuteKm;
+  return { workDays, office, home, km, cost: km * S.travelCostKm };
+}
+
+function calcEmployee(monthly) {
+  const t = T();
+  const c = commute();
+  const kmVerg = c.km * S.kmAllowance, homeVerg = c.home * S.homeAllowance;
+  const freeVerg = c.km * Math.min(S.kmAllowance, t.kmFree) + c.home * Math.min(S.homeAllowance, t.homeFree);
+  const taxedVerg = kmVerg + homeVerg - freeVerg;   // deel boven de onbelaste norm
+  const gross = monthly * 12;
+  const vakgeld = gross * 0.08;
+  const th = S.thirteenth ? monthly : 0;
+  const tGross = gross + vakgeld + th;
+  const eePens = tGross * S.eePensPct / 100;
+  const erPens = tGross * S.erPensPct / 100;
+  const loon = tGross - eePens + taxedVerg;      // fiscaal loon
+  const b = box1(loon, loon);
+  const allowance = S.allowance * 12;
+  const net = loon - b.net + allowance + freeVerg - c.cost;   // netto na eigen reiskosten
+
+  const base = Math.min(loon, t.maxLoon);
+  const zvw = base * t.zvwEmp;
+  const ww  = base * t.ww[S.contract];
+  const aofWhk = base * S.aofWhkPct / 100;
+  const totalCost = tGross + erPens + zvw + ww + aofWhk + allowance + kmVerg + homeVerg;
+
+  return { monthly, gross, vakgeld, th, tGross, eePens, erPens, pension: eePens + erPens,
+           loon, ...b, allowance, net, zvw, ww, aofWhk, totalCost,
+           c, kmVerg, homeVerg, freeVerg, taxedVerg };
+}
+
+// opts: { factor: deel van declarabele uren, pension: vast pensioenbedrag (€/jr) }
+function calcZZP(rate, opts = {}) {
+  const t = T();
+  const h = hours(opts.factor ?? 1);
+  const revenue = rate * h.bill;
+  const fixed = S.insurance + S.accountant + S.otherCosts;
+  const c = commute();
+  const travelAftrek = c.km * t.kmFree;             // zakelijke km (privé-auto): vaste aftrek per km
+  const winst = revenue - fixed - travelAftrek;
+
+  const urenOk = h.avail >= URENCRITERIUM;
+  const posW = Math.max(0, winst);
+  const za = urenOk ? Math.min(posW, t.za) : 0;
+  const st = urenOk && S.starter ? Math.min(posW - za, t.starters) : 0;
+  const mkbAft = Math.max(0, winst - za - st) * t.mkb;
+  const belWinst = Math.max(0, winst - za - st - mkbAft);      // ook ZVW-grondslag
+
+  const pension = opts.pension ?? posW * S.pensionPct / 100;    // wat je echt inlegt
+  // Jaarruimte: 30% × (inkomen tot aftoppingsgrens − AOW-franchise). Factor A = 0 (geen werkgeverspensioen).
+  // Vereenvoudigd: winst van dit jaar als peiljaar, geen reserveringsruimte.
+  const jaarruimte = t.jr.pct * Math.max(0, Math.min(belWinst, t.jr.maxInk) - t.jr.franchise);
+  const pensAftrek = Math.min(pension, jaarruimte);
+  const pensNiet = pension - pensAftrek;                          // ingelegd zonder belastingvoordeel
+  const aov = S.aov * 12;
+  const belastbaar = Math.max(0, belWinst - pensAftrek - aov);
+
+  const b = box1(belastbaar, belWinst);
+  const zvw = Math.min(belWinst, t.maxLoon) * t.zvwZzp;
+  // aftrek is geen uitgave: terugtellen, en de werkelijke reiskosten betalen
+  const net = winst + travelAftrek - c.cost - pension - aov - b.net - zvw;
+
+  return { h, rate, revenue, fixed, c, travelAftrek, winst, urenOk, za, st, mkbAft, belWinst,
+           pension, jaarruimte, pensAftrek, pensNiet, aov, belastbaar, ...b, zvw, net };
+}
+
+// Pensioenbedrag dat ZZP reserveert (bij 'match': zelfde opbouw als de werknemer)
+const zzpOpts = (e, factor = 1) => ({ factor, pension: S.pensionMode === 'match' ? e.pension : undefined });
+
+function bisect(fn, target, lo, hi) {
+  for (let i = 0; i < 70; i++) {
+    const mid = (lo + hi) / 2;
+    if (fn(mid) < target) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+const findSalary = net => bisect(m => calcEmployee(m).net, net, 0, 100000);
+const findRate = (net, opts) => bisect(r => calcZZP(r, opts).net, net, 0, 2000);
+
+// ===================== HOOFDLOGICA =====================
+function solve() {
+  const a = Math.max(0, S.amount);
+  let m, rate, targetNet;
+
+  if (S.type === 'rate') {
+    // pensioen 'match' hangt af van het salaris, dat weer afhangt van het ZZP-netto: kort itereren
+    rate = a;
+    let pens = 0;
+    for (let i = 0; i < 8; i++) {
+      targetNet = calcZZP(rate, { pension: S.pensionMode === 'match' ? pens : undefined }).net;
+      m = findSalary(targetNet);
+      pens = calcEmployee(m).pension;
+    }
+  } else {
+    if (S.type === 'grossMo') m = a;
+    else if (S.type === 'grossYr') m = a / 12;
+    else if (S.type === 'empHour') m = a * 52 * S.hoursPerWeek / 12;
+    if (m !== undefined) targetNet = calcEmployee(m).net;
+    else {
+      targetNet = S.type === 'netMo' ? a * 12 : a;
+      m = findSalary(targetNet);
+    }
+    rate = findRate(targetNet, zzpOpts(calcEmployee(m)));
+  }
+
+  const e = calcEmployee(m);
+  const z = calcZZP(rate, zzpOpts(e));
+  const healthy = findRate(targetNet, zzpOpts(e, 1 - S.bufferPct / 100));
+  return { e, z, targetNet, rate, healthy };
+}
+
+// ===================== OPMAAK =====================
+const NL  = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const NL2 = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const f = n => NL.format(n), f2 = n => NL2.format(n);
+const pc = n => (n * 100).toLocaleString('nl-NL', { maximumFractionDigits: 2 }) + '%';
+const tip = t => `<span class="tip" tabindex="0" data-tip="${t}">ⓘ</span>`;
+const R = (lbl, amt, cls = '') => `<div class="row ${cls}"><span class="lbl">${lbl}</span><span class="amt">${amt}</span></div>`;
+const Sec = t => `<div class="sec">${t}</div>`;
+const ci = (cls, lbl, val, sub) => `<div class="ci ${cls}"><div class="ci-lbl">${lbl}</div><div class="ci-val">${val}</div><div class="ci-sub">${sub}</div></div>`;
+
+function renderHero({ e, z, targetNet, rate, healthy }) {
+  const h = z.h;
+  const empHour = e.gross / (52 * S.hoursPerWeek);
+  document.getElementById('hero').innerHTML = [
+    ci('accent', 'Netto per maand', f(targetNet / 12), f(targetNet) + ' per jaar, beide routes gelijk'),
+    ci('emp', 'Loondienst: bruto salaris', f(e.monthly) + '/mnd',
+       f2(empHour) + ' bruto per uur · ' + f(e.tGross) + '/jr incl. vakantiegeld'),
+    ci('zzp', 'ZZP: minimaal uurtarief ' + tip('Het tarief (excl. btw) waarbij je als ZZP\'er precies hetzelfde netto overhoudt, als je al je declarabele uren kunt factureren.'),
+       f2(rate) + '/u', h.bill + ' declarabele uren/jr · omzet ' + f(z.revenue)),
+    ci('zzp', 'ZZP: gezond uurtarief ' + tip('Het tarief waarmee je hetzelfde netto haalt, ook als ' + S.bufferPct + '% van je declarabele uren onbetaald blijft door leegloop.'),
+       f2(healthy) + '/u', 'Met ' + S.bufferPct + '% buffer voor leegloop'),
+    ci('', 'Werkgever betaalt per uur ' + tip('Totale werkgeverskosten (salaris, pensioen, premies) gedeeld door de declarabele uren van een ZZP\'er. Een eerlijke vergelijking met een ZZP-tarief.'),
+       f2(e.totalCost / h.bill) + '/u', f(e.totalCost) + ' totale werkgeverskosten/jr'),
+  ].join('');
+
+  const zp = z.pension;
+  document.getElementById('pension-note').innerHTML =
+    `Pensioenopbouw per jaar: loondienst <b>${f(e.pension)}</b> · ZZP <b>${f(zp)}</b>` +
+    (S.pensionMode === 'match' ? ' (gelijk gezet, voor een eerlijke vergelijking)' : '') +
+    `. AOV-premie ZZP: <b>${f(z.aov)}</b>/jr.` +
+    (e.c.km > 0 ? `<br>Woon-werk: <b>${f(e.c.cost)}</b>/jr aan eigen reiskosten, verrekend in het netto. Loondienst krijgt <b>${f(e.kmVerg)}</b> vergoed; ZZP trekt <b>${f(z.travelAftrek)}</b> af van de winst.` : '') +
+    (e.homeVerg > 0 ? ` Thuiswerkvergoeding loondienst: <b>${f(e.homeVerg)}</b>/jr.` : '');
+
+  const warns = [];
+  if (!z.urenOk) warns.push(`⚠ Je werkt ${Math.round(z.h.avail)} uur per jaar, minder dan het urencriterium van ${URENCRITERIUM} uur. Je krijgt daardoor geen zelfstandigen- of startersaftrek.`);
+  if (z.pensNiet > 0.5) warns.push(`ℹ Je ZZP-pensioeninleg (${f(z.pension)}) is hoger dan je jaarruimte (${f(z.jaarruimte)}). ${f(z.pensNiet)} is niet aftrekbaar.`);
+  if (S.thirteenth) warns.push('ℹ Inclusief 13e maand in het loondienst-bruto.');
+  document.getElementById('warn').innerHTML = warns.join('<br>');
+}
+
+function renderEmp(e) {
+  const h = hours();
+  const effPct = e.tGross > 0 ? pc(e.net === 0 ? 0 : (e.tax - e.kort) / e.tGross) : '0%';
+  return [
+    Sec('Bruto inkomen'),
+    R('Bruto jaarsalaris (12×)', f(e.gross)),
+    R('+ Vakantiegeld (8%)', '+' + f(e.vakgeld), 'plus'),
+    S.thirteenth ? R('+ 13e maand', '+' + f(e.th), 'plus') : '',
+    R('Totaal bruto / jaar', f(e.tGross), 'sub'),
+    R('− Pensioenpremie werknemer (' + S.eePensPct + '%)', '−' + f(e.eePens), 'minus'),
+    R('Fiscaal loon', f(e.loon), 'sub'),
+
+    Sec('Belasting & netto'),
+    R('Loonheffing', '−' + f(e.tax), 'minus'),
+    R('+ Algemene heffingskorting ' + tip('Korting op je belasting die iedereen krijgt; wordt kleiner naarmate je meer verdient.'), '+' + f(e.A), 'plus'),
+    R('+ Arbeidskorting ' + tip('Korting op je belasting omdat je werkt. Daalt boven een bepaald inkomen.'), '+' + f(e.K), 'plus'),
+    e.taxedVerg > 0.5 ? R('(incl. ' + f(e.taxedVerg) + ' belaste vergoeding boven de norm)', '') : '',
+    e.kmVerg ? R('+ Reiskostenvergoeding (' + Math.round(e.c.km).toLocaleString('nl-NL') + ' km × ' + f2(S.kmAllowance) + ')', '+' + f(e.kmVerg - Math.max(0, e.c.km * (S.kmAllowance - T().kmFree))), 'plus') : '',
+    e.homeVerg ? R('+ Thuiswerkvergoeding (' + Math.round(e.c.home) + ' dgn × ' + f2(S.homeAllowance) + ')', '+' + f(e.homeVerg - Math.max(0, e.c.home * (S.homeAllowance - T().homeFree))), 'plus') : '',
+    e.allowance ? R('+ Overige onbelaste vergoedingen', '+' + f(e.allowance), 'plus') : '',
+    e.c.cost ? R('− Eigen reiskosten (' + Math.round(e.c.km).toLocaleString('nl-NL') + ' km × ' + f2(S.travelCostKm) + ')', '−' + f(e.c.cost), 'minus') : '',
+    R('Effectieve belastingdruk (v/bruto)', effPct),
+    R('Netto / jaar', f(e.net), 'sub'),
+    R('Netto / maand gemiddeld', f(e.net / 12), 'hi'),
+
+    Sec('Werkgeverskosten'),
+    R('Bruto incl. vakantiegeld', f(e.tGross)),
+    R('+ Pensioen werkgeversdeel (' + S.erPensPct + '%)', '+' + f(e.erPens), 'plus'),
+    R('+ ZVW werkgeversheffing (' + pc(T().zvwEmp) + ')', '+' + f(e.zvw), 'plus'),
+    R('+ WW-premie (' + pc(T().ww[S.contract]) + ')', '+' + f(e.ww), 'plus'),
+    R('+ Aof + WHK (' + S.aofWhkPct + '%) ' + tip('Premies voor arbeidsongeschiktheid en de Werkhervattingskas.'), '+' + f(e.aofWhk), 'plus'),
+    e.kmVerg + e.homeVerg ? R('+ Reis- en thuiswerkvergoeding', '+' + f(e.kmVerg + e.homeVerg), 'plus') : '',
+    e.allowance ? R('+ Overige vergoedingen', '+' + f(e.allowance), 'plus') : '',
+    R('Totale werkgeverskosten / jaar', f(e.totalCost), 'sub'),
+    R('Per declarabel ZZP-uur', f2(e.totalCost / h.bill) + '/u', 'hi'),
+  ].join('');
+}
+
+function renderZZP(z) {
+  const { h } = z, t = T();
+  const effPct = z.winst > 0 ? pc((z.net === 0 ? 0 : z.tax - z.kort + z.zvw) / z.winst) : '0%';
+  return [
+    Sec('Uren'),
+    R('Totale uren (52 wk × ' + S.hoursPerWeek + 'u)', h.total + 'u'),
+    R('− Vakantie (' + S.vacDays + ' dgn)', '−' + h.vac + 'u', 'minus'),
+    R('− Feestdagen (' + S.holDays + ' dgn)', '−' + h.hol + 'u', 'minus'),
+    R('− Ziektereservering (' + S.sickDays + ' dgn)', '−' + h.sick + 'u', 'minus'),
+    R('Gewerkte uren ' + tip('Telt mee voor het urencriterium (minimaal 1.225 uur per jaar).'), Math.round(h.avail) + 'u ' + (z.urenOk ? '✓' : '✗'), 'sub'),
+    R('− Admin/acquisitie (' + S.adminPct + '%)', '−' + h.admin + 'u', 'minus'),
+    R('Declarabele uren / jaar', h.bill + 'u', 'sub'),
+    R('Omzet (' + f2(z.rate) + '/u × ' + h.bill + 'u)', f(z.revenue), 'hi'),
+
+    Sec('Zakelijke kosten'),
+    R('− Beroepsaansprakelijkheid', '−' + f(S.insurance), 'minus'),
+    R('− Boekhouder', '−' + f(S.accountant), 'minus'),
+    R('− Overige kosten', '−' + f(S.otherCosts), 'minus'),
+    z.travelAftrek ? R('− Reiskosten (' + Math.round(z.c.km).toLocaleString('nl-NL') + ' km × ' + f2(t.kmFree) + ') ' + tip('Met een privé-auto mag je als ondernemer €0,23 per zakelijke km aftrekken, ongeacht je werkelijke kosten.'), '−' + f(z.travelAftrek), 'minus') : '',
+    R('Winst', f(z.winst), 'sub'),
+
+    Sec('Ondernemersaftrek'),
+    R('− Zelfstandigenaftrek ' + tip('Vaste aftrek voor ondernemers die aan het urencriterium voldoen. ' + S.year + ': ' + f(t.za) + '.'), '−' + f(z.za), 'minus'),
+    S.starter ? R('− Startersaftrek', '−' + f(z.st), 'minus') : '',
+    R('− MKB-winstvrijstelling (' + pc(t.mkb) + ') ' + tip('Een percentage van je winst (na ondernemersaftrek) is onbelast.'), '−' + f(z.mkbAft), 'minus'),
+    R('Belastbare winst', f(z.belWinst), 'sub'),
+
+    Sec('Box 1 & netto'),
+    R('Jaarruimte ' + tip('Maximaal aftrekbare lijfrentepremie: 30% × (belastbare winst tot ' + f(t.jr.maxInk) + ' − AOW-franchise ' + f(t.jr.franchise) + '). Vereenvoudigd: winst van dit jaar als peiljaar, zonder werkgeverspensioen (factor A) en zonder reserveringsruimte uit eerdere jaren.'), f(z.jaarruimte)),
+    R('− Pensioen / lijfrente (aftrekbaar)', '−' + f(z.pensAftrek), 'minus'),
+    z.pensNiet > 0.5 ? R('Inleg boven jaarruimte ' + tip('Dit deel leg je wel in, maar het is niet aftrekbaar. Het gaat van je netto af zonder belastingvoordeel. Ongebruikte jaarruimte uit de afgelopen 10 jaar (reserveringsruimte) kan dit soms opvangen.'), '−' + f(z.pensNiet) + ' (niet aftrekbaar)', 'minus') : '',
+    R('− AOV-premie', '−' + f(z.aov), 'minus'),
+    R('Belastbaar inkomen', f(z.belastbaar), 'sub'),
+    R('Inkomstenbelasting', '−' + f(z.tax), 'minus'),
+    R('+ Algemene heffingskorting', '+' + f(z.A), 'plus'),
+    R('+ Arbeidskorting', '+' + f(z.K), 'plus'),
+    R('− ZVW-bijdrage (' + pc(t.zvwZzp) + ') ' + tip('Inkomensafhankelijke bijdrage Zorgverzekeringswet. Werknemers betalen die niet zelf; de werkgever betaalt hem.'), '−' + f(z.zvw), 'minus'),
+    z.c.cost ? R((z.c.cost >= z.travelAftrek ? '− ' : '+ ') + 'Werkelijke reiskosten t.o.v. aftrek ' + tip('De aftrek van €0,23/km is geen echte uitgave. Hier wordt die teruggeteld en worden je werkelijke reiskosten afgetrokken.'), (z.c.cost >= z.travelAftrek ? '−' : '+') + f(Math.abs(z.c.cost - z.travelAftrek)), z.c.cost >= z.travelAftrek ? 'minus' : 'plus') : '',
+    R('Belastingdruk (v/winst)', effPct),
+    R('Netto / jaar', f(z.net), 'sub'),
+    R('Netto / maand', f(z.net / 12), 'hi'),
+  ].join('');
+}
+
+// ===================== ZEKERHEID =====================
+function calcSecurity(e, z) {
+  const t = T();
+  // WW: 75% eerste 2 maanden, daarna 70% van het WW-maandloon (dagloon × 21,75, gemaximeerd)
+  const maxMaand = t.maxLoon / 261 * 21.75;
+  const wwMaand = Math.min(e.loon / 12, maxMaand);
+  const wwPay = n => Math.min(n, 2) * 0.75 * wwMaand + Math.max(0, n - 2) * 0.70 * wwMaand;
+  const dekkingMnd = Math.max(3, Math.min(24, Math.floor(S.workYears)));
+  const wwDekking = wwPay(dekkingMnd);
+  const wwVerwacht = S.wwChance / 100 * wwPay(Math.min(S.wwDur, dekkingMnd));
+  const keep = e.loon > 0 ? (e.loon - (e.tax - e.kort)) / e.loon : 0;   // aandeel dat netto overblijft
+  const buffer = wwDekking * keep;                                      // netto buffer met dezelfde dekking
+  const jarenSparen = e.ww > 0 ? buffer / e.ww : Infinity;
+
+  // Ziekte: werkgever betaalt 2 jaar door (min. 70%, vaak 100% in jaar 1)
+  const ziekVerwacht = S.sickPct / 100 * e.tGross;
+  const ziekDekking = e.tGross * (1 + 0.7);                              // jaar 1 100%, jaar 2 70%
+  const workDays = 52 * 5 - S.vacDays - S.holDays;
+  const avgSickDays = S.sickPct / 100 * workDays;
+  const zzpSickValue = z.h.sick * z.rate;                                // omzet die je opzij zet
+
+  return { wwMaand, dekkingMnd, wwDekking, wwVerwacht, buffer, jarenSparen,
+           ziekVerwacht, ziekDekking, avgSickDays, zzpSickValue };
+}
+
+function renderSecurity(e, z) {
+  const s = calcSecurity(e, z);
+  const ratio = s.wwVerwacht > 0 ? e.ww / s.wwVerwacht : Infinity;
+  const yrs = s.jarenSparen;
+  document.getElementById('sec-summary').innerHTML =
+    `Voor de WW betaal je (via je werkgever) <b>${f(e.ww)}</b> per jaar. Gemiddeld krijg je daar <b>${f(s.wwVerwacht)}</b> per jaar voor terug` +
+    (isFinite(ratio) ? `: je betaalt dus ongeveer <b>${ratio.toLocaleString('nl-NL', { maximumFractionDigits: 1 })}×</b> wat je gemiddeld ontvangt.` : '.') +
+    ` Daar staat tegenover dat je bij ontslag tot <b>${f(s.wwDekking)}</b> bruto ontvangt (${s.dekkingMnd} maanden).` +
+    ` Als ZZP'er houd je die premie zelf; sparen in een eigen buffer geeft dezelfde dekking na ongeveer <b>${isFinite(yrs) ? yrs.toLocaleString('nl-NL', { maximumFractionDigits: 0 }) + ' jaar' : '—'}</b>, maar dat geld blijft wél van jou.`;
+
+  const cell = (big, small, cls = '') => `<td class="${cls}"><span class="big">${big}</span>${small ? `<span class="small">${small}</span>` : ''}</td>`;
+  const sickShort = z.h.sick / (S.hoursPerWeek / 5) < s.avgSickDays;
+  document.getElementById('sec-table').innerHTML = `
+    <tr><th></th><th class="emp">Loondienst: premie / jr</th><th class="emp">Gemiddeld terug / jr</th><th class="emp">Als het misgaat</th><th class="zzp">ZZP: zelf regelen</th></tr>
+    <tr><td>Werkloosheid</td>
+      ${cell(f(e.ww), 'WW-premie ' + pc(T().ww[S.contract]) + ', betaald door werkgever')}
+      ${cell(f(s.wwVerwacht), S.wwChance.toLocaleString('nl-NL') + '% kans × ' + Math.min(S.wwDur, s.dekkingMnd) + ' mnd uitkering')}
+      ${cell(f(s.wwDekking), s.dekkingMnd + ' mnd WW, ' + f(s.wwMaand * 0.75) + ' → ' + f(s.wwMaand * 0.70) + '/mnd bruto')}
+      ${cell('Buffer ' + f(s.buffer), 'Netto spaargeld voor dezelfde dekking. Met ' + f(e.ww) + '/jr opgebouwd in ±' + (isFinite(s.jarenSparen) ? Math.round(s.jarenSparen) : '—') + ' jaar.', 'zzp')}
+    </tr>
+    <tr><td>Ziekte <span class="small">eerste 2 jaar</span></td>
+      ${cell('geen premie', 'De werkgever draagt het risico (vaak via een verzuimverzekering)')}
+      ${cell(f(s.ziekVerwacht), S.sickPct.toLocaleString('nl-NL') + '% verzuim ≈ ' + Math.round(s.avgSickDays) + ' werkdagen/jr doorbetaald')}
+      ${cell(f(s.ziekDekking), '2 jaar loondoorbetaling: jaar 1 vaak 100%, jaar 2 minimaal 70%')}
+      ${cell((sickShort ? '<span class="bad">' : '') + S.sickDays + ' ziektedagen gereserveerd' + (sickShort ? '</span>' : ''),
+             (sickShort ? 'Minder dan het gemiddelde verzuim (' + Math.round(s.avgSickDays) + ' dagen). ' : '') + 'Langer ziek: broodfonds (± tientallen tot ruim €100/mnd, max. 2 jaar) of eigen buffer.', 'zzp')}
+    </tr>
+    <tr><td>Arbeidsongeschikt <span class="small">na 2 jaar ziekte</span></td>
+      ${cell(f(e.aofWhk), 'Aof + WHK ' + S.aofWhkPct + '%, betaald door werkgever')}
+      ${cell('±' + S.wiaChance.toLocaleString('nl-NL') + '% kans / jr', 'Kleine kans, maar de uitkering loopt vaak jaren door. Daarom geen bedrag: het gemiddelde zegt hier weinig.')}
+      ${cell('70–75% van je loon', 'WIA-uitkering, mogelijk tot je AOW-leeftijd (met maximum)')}
+      ${cell(S.aov > 0 ? 'AOV ' + f(S.aov * 12) + '/jr' : '<span class="bad">Niet verzekerd</span>',
+             S.aov > 0 ? 'Zit al in je ZZP-berekening. Aftrekbaar in box 1.' : 'Zet een AOV-premie in de instellingen voor een eerlijke vergelijking.', 'zzp')}
+    </tr>`;
+}
+
+// ===================== GRAFIEK =====================
+const SVGNS = 'http://www.w3.org/2000/svg';
+let chartData = null;
+
+function renderChart(res) {
+  const svg = document.getElementById('chart');
+  const W = svg.clientWidth || 800, H = 300;
+  const m = { l: 62, r: 92, t: 14, b: 34 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  const xMin = Math.max(5, Math.floor(res.rate * 0.4 / 5) * 5);
+  const xMax = Math.max(xMin + 40, Math.ceil(res.healthy * 1.8 / 10) * 10);
+  const opts = zzpOpts(res.e);
+  const pts = [];
+  for (let r = xMin; r <= xMax; r += (xMax - xMin) / 140) pts.push([r, calcZZP(r, opts).net / 12]);
+  const empNet = res.targetNet / 12;
+
+  const yMaxRaw = Math.max(empNet * 1.6, ...pts.map(p => p[1]));
+  const yStep = niceStep(yMaxRaw / 5);
+  const yMax = Math.ceil(yMaxRaw / yStep) * yStep;
+  const yMin = Math.min(0, Math.floor(Math.min(...pts.map(p => p[1])) / yStep) * yStep);
+
+  const X = v => m.l + (v - xMin) / (xMax - xMin) * (W - m.l - m.r);
+  const Y = v => m.t + (1 - (v - yMin) / (yMax - yMin)) * (H - m.t - m.b);
+
+  let s = '<g class="grid">';
+  for (let v = yMin; v <= yMax + 1e-6; v += yStep) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/>`;
+  s += '</g><g class="axis">';
+  for (let v = yMin; v <= yMax + 1e-6; v += yStep) s += `<text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${f(v)}</text>`;
+  const xStep = niceStep((xMax - xMin) / 7);
+  for (let v = Math.ceil(xMin / xStep) * xStep; v <= xMax; v += xStep) s += `<text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">€${v}</text>`;
+  s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 2}" text-anchor="middle">Uurtarief (excl. btw)</text></g>`;
+
+  // loondienst-lijn
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(empNet)}" y2="${Y(empNet)}" stroke="var(--emp-color)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  s += `<text x="${W - m.r + 6}" y="${Y(empNet) + 4}" font-size="11" fill="var(--text)">Loondienst</text>`;
+  // ZZP-curve
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+  s += `<path d="${d}" fill="none" stroke="var(--zzp-color)" stroke-width="2" stroke-linejoin="round"/>`;
+  const last = pts[pts.length - 1];
+  s += `<text x="${W - m.r + 6}" y="${Math.min(Y(last[1]) + 4, Y(empNet) - 10)}" font-size="11" fill="var(--text)">ZZP</text>`;
+  // markers: minimaal en gezond tarief
+  for (const [r, lbl] of [[res.rate, 'minimaal'], [res.healthy, 'gezond']]) {
+    if (r < xMin || r > xMax) continue;
+    const ny = Y(calcZZP(r, opts).net / 12);
+    s += `<line x1="${X(r)}" x2="${X(r)}" y1="${ny}" y2="${H - m.b}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 3"/>`;
+    s += `<circle cx="${X(r)}" cy="${ny}" r="5" fill="var(--zzp-color)" stroke="#fff" stroke-width="2"/>`;
+    const left = lbl === 'minimaal';
+    s += `<text x="${X(r) + (left ? -9 : 9)}" y="${ny - 9}" text-anchor="${left ? 'end' : 'start'}" font-size="11" font-weight="600" fill="var(--text)">${lbl} ${f2(r)}</text>`;
+  }
+  // hover-laag
+  s += `<line id="xhair" y1="${m.t}" y2="${H - m.b}" stroke="#94a3b8" stroke-width="1" visibility="hidden"/>`;
+  s += `<circle id="xdot" r="4" fill="var(--zzp-color)" stroke="#fff" stroke-width="2" visibility="hidden"/>`;
+  s += `<rect id="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" tabindex="0"/>`;
+  svg.innerHTML = s;
+
+  chartData = { X, Y, xMin, xMax, m, W, opts, empNet };
+  const hit = svg.querySelector('#hit');
+  hit.addEventListener('pointermove', ev => {
+    const rect = svg.getBoundingClientRect();
+    const px = (ev.clientX - rect.left) * (W / rect.width);
+    showTip(xMin + (px - m.l) / (W - m.l - m.r) * (xMax - xMin), ev.clientX - rect.left, ev.clientY - rect.top);
+  });
+  hit.addEventListener('pointerleave', hideTip);
+  hit.addEventListener('focus', () => showTip(res.rate, X(res.rate) * svg.getBoundingClientRect().width / W, 40));
+  hit.addEventListener('blur', hideTip);
+
+  // tabel
+  const rows = [];
+  const tStep = xMax > 200 ? 20 : 10;
+  for (let r = Math.ceil(xMin / tStep) * tStep; r <= xMax; r += tStep)
+    rows.push(`<tr><td>€${r}/u</td><td>${f(calcZZP(r, opts).net / 12)}</td><td>${f(empNet)}</td></tr>`);
+  document.getElementById('chart-table').innerHTML =
+    '<tr><th>Uurtarief</th><th>ZZP netto/mnd</th><th>Loondienst netto/mnd</th></tr>' + rows.join('');
+}
+
+function showTip(rate, cx, cy) {
+  const c = chartData; if (!c) return;
+  rate = Math.max(c.xMin, Math.min(c.xMax, Math.round(rate)));
+  const zn = calcZZP(rate, c.opts).net / 12;
+  const svg = document.getElementById('chart');
+  const xh = svg.querySelector('#xhair'), xd = svg.querySelector('#xdot');
+  xh.setAttribute('x1', c.X(rate)); xh.setAttribute('x2', c.X(rate)); xh.setAttribute('visibility', 'visible');
+  xd.setAttribute('cx', c.X(rate)); xd.setAttribute('cy', c.Y(zn)); xd.setAttribute('visibility', 'visible');
+  const tipEl = document.getElementById('ctip');
+  const diff = zn - c.empNet;
+  tipEl.innerHTML = `<div class="t">Bij €${rate}/u</div>
+    <div class="r"><i style="background:var(--zzp-color)"></i><b>${f(zn)}</b> ZZP</div>
+    <div class="r"><i style="background:var(--emp-color)"></i><b>${f(c.empNet)}</b> loondienst</div>
+    <div class="t" style="margin-top:.2rem">${diff >= 0 ? '+' : '−'}${f(Math.abs(diff))} per maand</div>`;
+  tipEl.style.display = 'block';
+  const wrapW = svg.getBoundingClientRect().width;
+  tipEl.style.left = Math.min(cx + 14, wrapW - tipEl.offsetWidth - 4) + 'px';
+  tipEl.style.top = Math.max(0, cy - 70) + 'px';
+}
+function hideTip() {
+  document.getElementById('ctip').style.display = 'none';
+  const svg = document.getElementById('chart');
+  svg.querySelector('#xhair')?.setAttribute('visibility', 'hidden');
+  svg.querySelector('#xdot')?.setAttribute('visibility', 'hidden');
+}
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+  const n = raw / p;
+  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+}
+
+// ===================== SCHUIF =====================
+const SLIDER = {
+  netMo:   [500, 12000, 50],
+  netYr:   [6000, 150000, 500],
+  grossMo: [1000, 15000, 50],
+  grossYr: [12000, 180000, 500],
+  empHour: [10, 120, 0.5],
+  rate:    [15, 250, 1]
+};
+function syncSlider() {
+  const [min, max, step] = SLIDER[S.type];
+  const sl = document.getElementById('inp-slider');
+  sl.min = min; sl.max = max; sl.step = step; sl.value = S.amount;
+  document.getElementById('inp-amount').step = step;
+}
+
+// ===================== UPDATE =====================
+function update() {
+  document.getElementById('hdr-year').textContent = S.year;
+  document.getElementById('pref-sum').textContent = S.hoursPerWeek + ' uur per week · ' + S.vacDays + ' vakantiedagen' +
+    (S.commuteKm > 0 ? ' · ' + S.commuteKm + ' km, ' + S.officeDays + ' dag' + (S.officeDays === 1 ? '' : 'en') + ' op kantoor' : '');
+  document.querySelectorAll('[data-od]').forEach(b => b.classList.toggle('on', +b.dataset.od === S.officeDays));
+  const c = commute();
+  document.getElementById('commute-info').textContent = S.commuteKm > 0
+    ? `≈ ${Math.round(c.office)} kantoordagen en ${Math.round(c.home)} thuiswerkdagen per jaar · ${Math.round(c.km).toLocaleString('nl-NL')} woon-werk-km · ${f(c.cost)} werkelijke kosten`
+    : `≈ ${Math.round(c.home)} thuiswerkdagen per jaar. Vul je afstand in om reiskosten mee te rekenen.`;
+  document.getElementById('sg-pension-pct').style.display = S.pensionMode === 'pct' ? '' : 'none';
+  const res = solve();
+  renderHero(res);
+  renderSecurity(res.e, res.z);
+  document.getElementById('emp-out').innerHTML = renderEmp(res.e);
+  document.getElementById('zzp-out').innerHTML = renderZZP(res.z);
+  renderChart(res);
+  saveState();
+}
+
+function fillControls() {
+  document.getElementById('inp-amount').value = S.amount;
+  document.getElementById('inp-type').value = S.type;
+  document.querySelectorAll('[data-k]').forEach(el => {
+    const k = el.dataset.k;
+    if (el.type === 'checkbox') el.checked = !!S[k]; else el.value = S[k];
+  });
+  syncSlider();
+  document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+}
+
+// ===================== KOPPELINGEN =====================
+document.getElementById('inp-amount').addEventListener('input', e => {
+  S.amount = Math.max(0, parseFloat(e.target.value) || 0);
+  document.getElementById('inp-slider').value = S.amount;
+  update();
+});
+document.getElementById('inp-slider').addEventListener('input', e => {
+  S.amount = +e.target.value;
+  document.getElementById('inp-amount').value = S.amount;
+  update();
+});
+document.getElementById('inp-type').addEventListener('input', e => {
+  // Zet het bedrag om naar het nieuwe type, zodat de uitkomst gelijk blijft
+  const res = solve();
+  const t = e.target.value;
+  const conv = {
+    netMo: res.targetNet / 12, netYr: res.targetNet,
+    grossMo: res.e.monthly, grossYr: res.e.monthly * 12,
+    empHour: res.e.monthly * 12 / (52 * S.hoursPerWeek), rate: res.rate
+  }[t];
+  S.type = t;
+  S.amount = t === 'empHour' || t === 'rate' ? Math.round(conv * 2) / 2 : Math.round(conv / 10) * 10;
+  document.getElementById('inp-amount').value = S.amount;
+  syncSlider();
+  update();
+});
+document.querySelectorAll('[data-k]').forEach(el => {
+  el.addEventListener('input', () => {
+    const k = el.dataset.k;
+    S[k] = el.type === 'checkbox' ? el.checked : typeof DEFAULTS[k] === 'number' ? (+el.value || 0) : el.value;
+    document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+    update();
+  });
+});
+document.querySelectorAll('[data-od]').forEach(btn => {
+  btn.addEventListener('click', () => { S.officeDays = +btn.dataset.od; update(); });
+});
+document.querySelectorAll('[data-preset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const keep = { amount: S.amount, type: S.type, year: S.year, contract: S.contract,
+                   hoursPerWeek: S.hoursPerWeek, vacDays: S.vacDays,
+                   commuteKm: S.commuteKm, officeDays: S.officeDays };
+    S = { ...DEFAULTS, ...keep, ...PRESETS[btn.dataset.preset] };
+    fillControls();
+    btn.classList.add('active');
+    update();
+  });
+});
+document.getElementById('btn-reset').addEventListener('click', () => {
+  S = { ...DEFAULTS };
+  history.replaceState(null, '', location.pathname + location.search);
+  fillControls();
+  update();
+});
+document.getElementById('btn-share').addEventListener('click', async () => {
+  const url = shareUrl();
+  const toast = document.getElementById('toast');
+  try { await navigator.clipboard.writeText(url); toast.textContent = 'Link gekopieerd ✓'; }
+  catch (e) { history.replaceState(null, '', url); toast.textContent = 'Link staat nu in de adresbalk'; }
+  setTimeout(() => toast.textContent = '', 2500);
+});
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(update, 120); });
+
+fillControls();
+update();
+</script>
+</body>
+</html>
